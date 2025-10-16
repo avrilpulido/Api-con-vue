@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buscador de Perritos</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="app">
+    <h1>Buscador de Perritos</h1>
+
+    <div class="buscador">
+      <input v-model="raza" placeholder="Escribe una raza (en inglés)" @keyup.enter="buscarPerrito" />
+      <button @click="buscarPerrito">Buscar</button>
+    </div>
+
+    <div v-if="imagen" class="dog-card">
+      <img :src="imagen" :alt="raza" />
+      <h2>{{ raza.charAt(0).toUpperCase() + raza.slice(1) }}</h2>
+      <div class="info">
+        <p><strong>Tamaño:</strong> {{ caracteristicas.tamano }}</p>
+        <p><strong>Esperanza de vida:</strong> {{ caracteristicas.vida }}</p>
+        <p><strong>Origen:</strong> {{ caracteristicas.origen }}</p>
+        <p><strong>Personalidad:</strong> {{ caracteristicas.personalidad }}</p>
+      </div>
+    </div>
+
+    <p v-if="error" class="mensaje-error">{{ error }}</p>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          raza: '',
+          imagen: '',
+          error: '',
+          caracteristicas: {}
+        };
+      },
+      methods: {
+        generarCaracteristicas() {
+          const tamanos = ['Pequeño', 'Mediano', 'Grande'];
+          const vidas = ['8-10 años', '10-12 años', '12-14 años', '14-16 años'];
+          const origenes = ['Inglaterra', 'Alemania', 'Francia', 'Japón', 'EE.UU.', 'Canadá', 'Australia', 'Reino Unido'];
+          const personalidades = ['Amable', 'Juguetón', 'Tranquilo', 'Energético', 'Protector', 'Sociable', 'Curioso'];
+
+          this.caracteristicas = {
+            tamano: tamanos[Math.floor(Math.random() * tamanos.length)],
+            vida: vidas[Math.floor(Math.random() * vidas.length)],
+            origen: origenes[Math.floor(Math.random() * origenes.length)],
+            personalidad: personalidades[Math.floor(Math.random() * personalidades.length)]
+          };
+        },
+        async buscarPerrito() {
+          if (!this.raza) {
+            this.error = 'Por favor escribe una raza.';
+            this.imagen = '';
+            return;
+          }
+
+          try {
+            this.error = '';
+            const res = await fetch(`https://dog.ceo/api/breed/${this.raza.toLowerCase()}/images/random`);
+            const data = await res.json();
+
+            if (data.status === 'success') {
+              this.imagen = data.message;
+              this.generarCaracteristicas();
+            } else {
+              this.imagen = '';
+              this.error = 'No se encontró esa raza.';
+            }
+          } catch (err) {
+            this.error = 'Ocurrió un error al buscar el perrito.';
+          }
+        }
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>

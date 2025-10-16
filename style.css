@@ -1,0 +1,94 @@
+body {
+  background-color: #f6f2e8;
+  font-family: 'Comic Neue', 'Patrick Hand', sans-serif;
+  text-align: center;
+  padding: 40px;
+  color: #3f3b2a;
+}
+
+h1 {
+  font-size: 2em;
+  margin-bottom: 20px;
+  color: #4a4633;
+}
+
+.buscador {
+  margin-bottom: 20px;
+}
+
+input {
+  padding: 8px 10px;
+  border: 2px solid #b8ad8c;
+  border-radius: 6px;
+  background-color: #f9f8f3;
+  font-size: 1em;
+  color: #4a4633;
+  width: 180px;
+  text-align: center;
+  outline: none;
+  transition: 0.2s;
+}
+
+input:focus {
+  border-color: #7a8a56;
+}
+
+button {
+  padding: 8px 16px;
+  margin-left: 10px;
+  background-color: #7a8a56;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1em;
+  box-shadow: 2px 2px 0 #b8ad8c;
+  transition: transform 0.1s ease-in-out, background 0.2s;
+}
+
+button:hover {
+  background-color: #6b7b4b;
+  transform: scale(1.02);
+}
+
+.dog-card {
+  margin-top: 30px;
+  display: inline-block;
+  background-color: #fffdf8;
+  border: 3px dashed #b8ad8c;
+  border-radius: 12px;
+  padding: 20px;
+  width: 320px;
+  box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+img {
+  width: 280px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #d0c5a1;
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin-top: 5px;
+  color: #4a4633;
+}
+
+.info {
+  text-align: left;
+  font-size: 0.95em;
+  padding: 0 10px;
+}
+
+.info strong {
+  color: #4a4633;
+}
+
+.mensaje-error {
+  color: #a84c4c;
+  margin-top: 20px;
+  font-style: italic;
+}
